@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- ── Meta ── -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Khaidem Poloraj — Full Stack Developer & UI/UX Enthusiast. Explore my projects, skills, and experience in web development." />
+  <meta name="keywords" content="Khaidem Poloraj, portfolio, web developer, full stack, frontend, backend, JavaScript, React, Node.js" />
+  <meta name="author" content="Khaidem Poloraj" />
+  <meta name="theme-color" content="#06060e" />
+
+  <!-- ── Open Graph ── -->
+  <meta property="og:title" content="Khaidem Poloraj — Full Stack Developer" />
+  <meta property="og:description" content="Premium portfolio showcasing web development projects, skills, and experience." />
+  <meta property="og:type" content="website" />
+
+  <title>Khaidem Poloraj — Full Stack Developer</title>
+
+  <!-- ── Stylesheet ── -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ── Preconnect for fonts ── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+
+<body class="loading">
+
+  <!-- ════════════════════════════════════════════
+       LOADING SCREEN
+  ════════════════════════════════════════════ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-logo">KP</div>
+    <div class="loader-bar"></div>
+  </div>
+
+  <!-- ════════════════════════════════════════════
+       CUSTOM CURSOR
+  ════════════════════════════════════════════ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ════════════════════════════════════════════
+       SCROLL PROGRESS BAR
+  ════════════════════════════════════════════ -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ════════════════════════════════════════════
+       PARTICLE CANVAS
+  ════════════════════════════════════════════ -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- ════════════════════════════════════════════
+       MOBILE OVERLAY
+  ════════════════════════════════════════════ -->
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+
+  <!-- ════════════════════════════════════════════
+       NAVBAR
+  ════════════════════════════════════════════ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container">
+      <a href="#hero" class="nav-logo" aria-label="Home">
+        K<span>.</span>Poloraj
+      </a>
+
+      <nav class="nav-menu" id="navMenu" role="navigation" aria-label="Main navigation">
+        <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+        <a href="#about" class="nav-link" data-section="about">About</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#services" class="nav-link" data-section="services">Services</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#certifications" class="nav-link" data-section="certifications">Certs</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+          🌙
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ════════════════════════════════════════════
+         1. HERO SECTION
+    ════════════════════════════════════════════ -->
+    <section class="hero section" id="hero" aria-label="Hero">
+      <!-- Animated Blobs -->
+      <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+
+      <div class="container">
+        <!-- Content -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            Available for Freelance
+          </div>
+
+          <p class="hero-greeting">Hello, I'm</p>
+          <h1 class="hero-name">
+            <span class="gradient-text">Khaidem</span><br />Poloraj
+          </h1>
+
+          <div class="hero-typing-wrapper">
+            <span class="hero-typing-label">I'm a</span>
+            <span class="hero-typing-text" id="typingText"></span>
+          </div>
+
+          <p class="hero-description">
+            Passionate Full Stack Developer crafting beautiful, performant, and user-centric web experiences.
+            I transform ideas into pixel-perfect digital solutions with clean code and modern technologies.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="assets/resume.pdf" class="btn btn-primary" download aria-label="Download Resume">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Resume
+            </a>
+            <a href="#contact" class="btn btn-outline" aria-label="Hire Me">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              Hire Me
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social media links">
+            <a href="https://github.com/" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub" title="GitHub">
+              <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-link linkedin" aria-label="LinkedIn" title="LinkedIn">
+              <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </a>
+            <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-link instagram" aria-label="Instagram" title="Instagram">
+              <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener" class="social-link twitter" aria-label="Twitter" title="Twitter">
+              <svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg>
+            </a>
+            <a href="mailto:khaidempoloraj@gmail.com" class="social-link email" aria-label="Email" title="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div class="hero-image-wrapper">
+          <div class="hero-image-container">
+            <div class="hero-image-ring" aria-hidden="true"></div>
+            <div class="hero-image-ring-2" aria-hidden="true"></div>
+            <div class="hero-image-glow" aria-hidden="true"></div>
+            <img src="assets/images/profile.png" alt="Khaidem Poloraj - Full Stack Developer" class="hero-image" loading="eager" />
+            <!-- Floating tech icons -->
+            <div class="floating-icon" aria-hidden="true">⚛️</div>
+            <div class="floating-icon" aria-hidden="true">🟨</div>
+            <div class="floating-icon" aria-hidden="true">🟢</div>
+            <div class="floating-icon" aria-hidden="true">🎨</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         2. ABOUT SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="about" aria-label="About Me">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Get To Know Me</span>
+          <h2 class="section-title">About Me</h2>
+          <p class="section-description">Passionate developer with a love for crafting beautiful digital experiences</p>
+        </div>
+
+        <div class="about-grid">
+          <!-- Left: Bio & Info -->
+          <div class="about-content reveal-left">
+            <h3>Who am I?</h3>
+            <p>
+              I'm <strong>Khaidem Poloraj</strong>, a passionate Full Stack Developer from India with a deep love for creating
+              beautiful and functional web applications. I specialize in building responsive, user-friendly websites that deliver
+              exceptional digital experiences.
+            </p>
+            <p>
+              With a strong foundation in both frontend and backend technologies, I bring ideas to life through clean, efficient code.
+              I'm constantly learning and exploring new technologies to stay at the forefront of web development. My goal is to create
+              impactful digital solutions that make a difference.
+            </p>
+
+            <div class="about-info-grid">
+              <div class="about-info-item">
+                <span class="label">Name:</span>
+                <span class="value">Khaidem Poloraj</span>
+              </div>
+              <div class="about-info-item">
+                <span class="label">Location:</span>
+                <span class="value">India</span>
+              </div>
+              <div class="about-info-item">
+                <span class="label">Email:</span>
+                <span class="value">khaidempoloraj@gmail.com</span>
+              </div>
+              <div class="about-info-item">
+                <span class="label">Availability:</span>
+                <span class="value" style="color: var(--accent-emerald);">Open to Work</span>
+              </div>
+            </div>
+
+            <h3>My Interests</h3>
+            <div class="about-interests">
+              <span class="interest-tag">🌐 Web Development</span>
+              <span class="interest-tag">🎨 UI/UX Design</span>
+              <span class="interest-tag">📱 Mobile Apps</span>
+              <span class="interest-tag">🤖 AI & ML</span>
+              <span class="interest-tag">🎮 Gaming</span>
+              <span class="interest-tag">📸 Photography</span>
+              <span class="interest-tag">☕ Coffee</span>
+              <span class="interest-tag">📖 Learning</span>
+            </div>
+          </div>
+
+          <!-- Right: Stats -->
+          <div class="stats-grid reveal-right stagger-children">
+            <div class="stat-card reveal">
+              <span class="stat-icon">🚀</span>
+              <div class="stat-number" data-target="25">0</div>
+              <div class="stat-label">Projects Completed</div>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-icon">💻</span>
+              <div class="stat-number" data-target="15">0</div>
+              <div class="stat-label">Technologies Learned</div>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-icon">😊</span>
+              <div class="stat-number" data-target="10">0</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+            <div class="stat-card reveal">
+              <span class="stat-icon">🏆</span>
+              <div class="stat-number" data-target="8">0</div>
+              <div class="stat-label">Certifications</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         3. SKILLS SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="skills" aria-label="Skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">My Expertise</span>
+          <h2 class="section-title">Skills & Technologies</h2>
+          <p class="section-description">Tools and technologies I use to bring ideas to life</p>
+        </div>
+
+        <div class="skills-grid stagger-children">
+          <!-- Frontend -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon">🎨</div>
+              <h3 class="skill-category-title">Frontend</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">HTML5</span><span class="skill-percent">95%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="95"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">CSS3</span><span class="skill-percent">90%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">JavaScript</span><span class="skill-percent">85%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">React</span><span class="skill-percent">80%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Tailwind CSS</span><span class="skill-percent">85%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="85"></div></div>
+            </div>
+          </div>
+
+          <!-- Backend -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon">⚙️</div>
+              <h3 class="skill-category-title">Backend</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Node.js</span><span class="skill-percent">80%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="80"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Express.js</span><span class="skill-percent">78%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">PHP</span><span class="skill-percent">70%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="70"></div></div>
+            </div>
+          </div>
+
+          <!-- Database -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon">🗃️</div>
+              <h3 class="skill-category-title">Database</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">MySQL</span><span class="skill-percent">75%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">MongoDB</span><span class="skill-percent">78%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="78"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Firebase</span><span class="skill-percent">72%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="72"></div></div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-category reveal">
+            <div class="skill-category-header">
+              <div class="skill-category-icon">🛠️</div>
+              <h3 class="skill-category-title">Tools & Other</h3>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Git & GitHub</span><span class="skill-percent">88%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="88"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">VS Code</span><span class="skill-percent">92%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="92"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Figma</span><span class="skill-percent">75%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="75"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">REST APIs</span><span class="skill-percent">82%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="82"></div></div>
+            </div>
+            <div class="skill-item">
+              <div class="skill-info"><span class="skill-name">Responsive Design</span><span class="skill-percent">90%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-width="90"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         4. SERVICES SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="services" aria-label="Services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">What I Offer</span>
+          <h2 class="section-title">My Services</h2>
+          <p class="section-description">High-quality solutions tailored to your digital needs</p>
+        </div>
+
+        <div class="services-grid stagger-children">
+          <div class="service-card reveal tilt-card">
+            <div class="service-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Building complete, scalable web applications from scratch using modern technologies. From concept to deployment, I handle the full development lifecycle.</p>
+          </div>
+
+          <div class="service-card reveal tilt-card">
+            <div class="service-icon">🎨</div>
+            <h3>Frontend Development</h3>
+            <p>Crafting pixel-perfect, interactive user interfaces with React, JavaScript, and modern CSS. Stunning visuals meet smooth performance.</p>
+          </div>
+
+          <div class="service-card reveal tilt-card">
+            <div class="service-icon">⚙️</div>
+            <h3>Backend Development</h3>
+            <p>Building robust server-side solutions with Node.js and Express.js. Secure APIs, database design, and seamless data management.</p>
+          </div>
+
+          <div class="service-card reveal tilt-card">
+            <div class="service-icon">✨</div>
+            <h3>UI/UX Design</h3>
+            <p>Designing intuitive, aesthetically pleasing interfaces that users love. User research, wireframing, prototyping, and visual design.</p>
+          </div>
+
+          <div class="service-card reveal tilt-card">
+            <div class="service-icon">📱</div>
+            <h3>Responsive Design</h3>
+            <p>Ensuring your website looks and performs flawlessly on every device — from mobile phones to large desktop screens.</p>
+          </div>
+
+          <div class="service-card reveal tilt-card">
+            <div class="service-icon">🔧</div>
+            <h3>Website Maintenance</h3>
+            <p>Ongoing support, performance optimization, bug fixes, and feature updates to keep your website running at its best.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         5. PROJECTS SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="projects" aria-label="Projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">My Work</span>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-description">A showcase of my recent work and personal projects</p>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="projects-toolbar reveal">
+          <div class="project-filters" role="tablist" aria-label="Filter projects">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+            <button class="filter-btn" data-filter="fullstack" role="tab" aria-selected="false">Full Stack</button>
+            <button class="filter-btn" data-filter="javascript" role="tab" aria-selected="false">JavaScript</button>
+          </div>
+          <div class="project-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="projectSearch" placeholder="Search projects..." aria-label="Search projects" />
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div class="projects-grid stagger-children">
+          <!-- Project 1: Portfolio -->
+          <div class="project-card reveal tilt-card" data-category="frontend">
+            <div class="project-image">
+              <img src="assets/images/project-portfolio.png" alt="Personal Portfolio Website" loading="lazy" />
+              <div class="project-image-overlay">
+                <a href="#" class="project-overlay-btn live" aria-label="Live Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="project-overlay-btn github-btn" aria-label="View on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Personal Portfolio</h3>
+              <p>A modern, animated portfolio website built with vanilla HTML, CSS, and JavaScript featuring glassmorphism design.</p>
+              <div class="project-tech">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 2: E-Commerce -->
+          <div class="project-card reveal tilt-card" data-category="fullstack">
+            <div class="project-image">
+              <img src="assets/images/project-ecommerce.png" alt="E-Commerce Website" loading="lazy" />
+              <div class="project-image-overlay">
+                <a href="#" class="project-overlay-btn live" aria-label="Live Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="project-overlay-btn github-btn" aria-label="View on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>E-Commerce Website</h3>
+              <p>A full-featured online store with product catalog, shopping cart, user authentication, and payment integration.</p>
+              <div class="project-tech">
+                <span>React</span><span>Node.js</span><span>MongoDB</span><span>Express</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 3: Weather App -->
+          <div class="project-card reveal tilt-card" data-category="javascript">
+            <div class="project-image">
+              <img src="assets/images/project-weather.png" alt="Weather Application" loading="lazy" />
+              <div class="project-image-overlay">
+                <a href="#" class="project-overlay-btn live" aria-label="Live Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="project-overlay-btn github-btn" aria-label="View on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Weather App</h3>
+              <p>Real-time weather application with location detection, 5-day forecast, and beautiful animated weather icons.</p>
+              <div class="project-tech">
+                <span>JavaScript</span><span>API</span><span>CSS3</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 4: Task Manager -->
+          <div class="project-card reveal tilt-card" data-category="fullstack">
+            <div class="project-image">
+              <img src="assets/images/project-taskmanager.png" alt="Task Manager Application" loading="lazy" />
+              <div class="project-image-overlay">
+                <a href="#" class="project-overlay-btn live" aria-label="Live Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="project-overlay-btn github-btn" aria-label="View on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Task Manager</h3>
+              <p>A feature-rich task management app with drag-and-drop kanban board, priorities, deadlines, and real-time sync.</p>
+              <div class="project-tech">
+                <span>React</span><span>Node.js</span><span>Firebase</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 5: Calculator -->
+          <div class="project-card reveal tilt-card" data-category="javascript">
+            <div class="project-image">
+              <img src="assets/images/project-calculator.png" alt="Calculator Application" loading="lazy" />
+              <div class="project-image-overlay">
+                <a href="#" class="project-overlay-btn live" aria-label="Live Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="project-overlay-btn github-btn" aria-label="View on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Calculator</h3>
+              <p>An elegant scientific calculator with dark theme, keyboard support, calculation history, and smooth animations.</p>
+              <div class="project-tech">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project 6: Landing Page -->
+          <div class="project-card reveal tilt-card" data-category="frontend">
+            <div class="project-image">
+              <img src="assets/images/project-portfolio.png" alt="Landing Page Design" loading="lazy" />
+              <div class="project-image-overlay">
+                <a href="#" class="project-overlay-btn live" aria-label="Live Demo">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  Live Demo
+                </a>
+                <a href="https://github.com/" target="_blank" rel="noopener" class="project-overlay-btn github-btn" aria-label="View on GitHub">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+            <div class="project-info">
+              <h3>Landing Page</h3>
+              <p>A high-converting, beautifully designed landing page with parallax scrolling, CTAs, and responsive layout.</p>
+              <div class="project-tech">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         6. EDUCATION SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="education" aria-label="Education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">My Journey</span>
+          <h2 class="section-title">Education & Experience</h2>
+          <p class="section-description">My academic background and professional journey</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px;">
+          <!-- Education Timeline -->
+          <div>
+            <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:28px; color:var(--text-primary); display:flex; align-items:center; gap:10px;" class="reveal">
+              🎓 Education
+            </h3>
+            <div class="timeline">
+              <div class="timeline-item reveal">
+                <span class="timeline-date">📅 2022 — Present</span>
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <h4>University / College Name</h4>
+                <p>Pursuing a degree in Computer Applications with a focus on software development, web technologies, and database management systems.</p>
+              </div>
+              <div class="timeline-item reveal">
+                <span class="timeline-date">📅 2020 — 2022</span>
+                <h3>Higher Secondary Education</h3>
+                <h4>Senior Secondary School</h4>
+                <p>Completed higher secondary education with a focus on Science and Mathematics. Developed a keen interest in programming and technology.</p>
+              </div>
+              <div class="timeline-item reveal">
+                <span class="timeline-date">📅 2018 — 2020</span>
+                <h3>Secondary Education</h3>
+                <h4>High School</h4>
+                <p>Completed secondary education with strong academic performance. First exposure to computer science and programming fundamentals.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience Timeline -->
+          <div>
+            <h3 style="font-size:1.3rem; font-weight:700; margin-bottom:28px; color:var(--text-primary); display:flex; align-items:center; gap:10px;" class="reveal">
+              💼 Experience
+            </h3>
+            <div class="timeline">
+              <div class="timeline-item reveal">
+                <span class="timeline-date">📅 2024 — Present</span>
+                <h3>Freelance Web Developer</h3>
+                <h4>Self-Employed</h4>
+                <p>Building custom websites and web applications for clients worldwide. Specializing in modern, responsive designs with React and Node.js.</p>
+              </div>
+              <div class="timeline-item reveal">
+                <span class="timeline-date">📅 2023 — 2024</span>
+                <h3>Web Development Intern</h3>
+                <h4>Tech Company</h4>
+                <p>Gained hands-on experience in full-stack development. Worked on real-world projects using React, Node.js, and MongoDB.</p>
+              </div>
+              <div class="timeline-item reveal">
+                <span class="timeline-date">📅 2022 — Present</span>
+                <h3>Personal Projects & Open Source</h3>
+                <h4>GitHub</h4>
+                <p>Actively contributing to open-source projects and building personal projects to enhance skills and explore new technologies.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         8. CERTIFICATIONS SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="certifications" aria-label="Certifications">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">My Credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-description">Professional certifications and courses I've completed</p>
+        </div>
+
+        <div class="certs-grid stagger-children">
+          <div class="cert-card reveal tilt-card">
+            <div class="cert-badge">🏅</div>
+            <h3>Full Stack Web Development</h3>
+            <p class="cert-org">Udemy</p>
+            <p class="cert-date">Issued: January 2024</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+
+          <div class="cert-card reveal tilt-card">
+            <div class="cert-badge">🏅</div>
+            <h3>JavaScript Algorithms & Data Structures</h3>
+            <p class="cert-org">freeCodeCamp</p>
+            <p class="cert-date">Issued: March 2024</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+
+          <div class="cert-card reveal tilt-card">
+            <div class="cert-badge">🏅</div>
+            <h3>React — The Complete Guide</h3>
+            <p class="cert-org">Coursera</p>
+            <p class="cert-date">Issued: June 2024</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+
+          <div class="cert-card reveal tilt-card">
+            <div class="cert-badge">🏅</div>
+            <h3>Responsive Web Design</h3>
+            <p class="cert-org">freeCodeCamp</p>
+            <p class="cert-date">Issued: November 2023</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+
+          <div class="cert-card reveal tilt-card">
+            <div class="cert-badge">🏅</div>
+            <h3>Node.js & Express Masterclass</h3>
+            <p class="cert-org">Udemy</p>
+            <p class="cert-date">Issued: August 2024</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+
+          <div class="cert-card reveal tilt-card">
+            <div class="cert-badge">🏅</div>
+            <h3>UI/UX Design Fundamentals</h3>
+            <p class="cert-org">Google</p>
+            <p class="cert-date">Issued: May 2024</p>
+            <a href="#" class="cert-link">View Certificate →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         9. TESTIMONIALS SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="testimonials" aria-label="Testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Client Feedback</span>
+          <h2 class="section-title">Testimonials</h2>
+          <p class="section-description">What people say about working with me</p>
+        </div>
+
+        <div class="testimonials-slider stagger-children">
+          <div class="testimonial-card reveal tilt-card">
+            <div class="quote-icon">"</div>
+            <p>Khaidem delivered an exceptional website that exceeded our expectations. His attention to detail and creative approach made the project a huge success. Highly recommended!</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RS</div>
+              <div class="testimonial-info">
+                <h4>Rahul Sharma</h4>
+                <span>Startup Founder</span>
+                <div class="testimonial-stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal tilt-card">
+            <div class="quote-icon">"</div>
+            <p>Working with Poloraj was a fantastic experience. He understood our requirements perfectly and delivered a clean, responsive website on time. Great communication throughout!</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">PK</div>
+              <div class="testimonial-info">
+                <h4>Priya Kapoor</h4>
+                <span>Business Owner</span>
+                <div class="testimonial-stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card reveal tilt-card">
+            <div class="quote-icon">"</div>
+            <p>An incredibly talented developer with a keen eye for design. The portfolio he built for me was modern, fast, and visually stunning. I couldn't be happier with the result!</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AM</div>
+              <div class="testimonial-info">
+                <h4>Amit Mehta</h4>
+                <span>Freelance Designer</span>
+                <div class="testimonial-stars">
+                  <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════════
+         10. CONTACT SECTION
+    ════════════════════════════════════════════ -->
+    <section class="section" id="contact" aria-label="Contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-subtitle">Get In Touch</span>
+          <h2 class="section-title">Contact Me</h2>
+          <p class="section-description">Have a project in mind? Let's work together to bring your ideas to life</p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Contact Info -->
+          <div class="contact-info reveal-left">
+            <h3>Let's Talk</h3>
+            <p>I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out through any of the channels below.</p>
+
+            <div class="contact-details">
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon">📞</div>
+                <div class="contact-detail-text">
+                  <h4>Phone</h4>
+                  <p>+91 XXXXX XXXXX</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon">📧</div>
+                <div class="contact-detail-text">
+                  <h4>Email</h4>
+                  <p>khaidempoloraj@gmail.com</p>
+                </div>
+              </div>
+              <div class="contact-detail-item">
+                <div class="contact-detail-icon">📍</div>
+                <div class="contact-detail-text">
+                  <h4>Location</h4>
+                  <p>Manipur, India</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-socials" aria-label="Social media links">
+              <a href="https://github.com/" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+              <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-link linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+              <a href="https://instagram.com/" target="_blank" rel="noopener" class="social-link instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+              <a href="https://twitter.com/" target="_blank" rel="noopener" class="social-link twitter" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+            </div>
+
+            <!-- Map Placeholder -->
+            <div class="map-placeholder">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d459247.4709601382!2d93.6115684!3d24.8170111!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3749265a1eca41a7%3A0xd54d0f3ba5d77611!2sManipur!5e0!3m2!1sen!2sin!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Location Map"></iframe>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-wrapper reveal-right">
+            <form class="contact-form" id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="contactName">Your Name</label>
+                  <input type="text" id="contactName" name="name" placeholder="John Doe" required aria-required="true" />
+                  <span class="error-msg">Please enter your name</span>
+                </div>
+                <div class="form-group">
+                  <label for="contactEmail">Your Email</label>
+                  <input type="email" id="contactEmail" name="email" placeholder="john@example.com" required aria-required="true" />
+                  <span class="error-msg">Please enter a valid email</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <input type="text" id="contactSubject" name="subject" placeholder="Project Discussion" required aria-required="true" />
+                <span class="error-msg">Please enter a subject</span>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea id="contactMessage" name="message" placeholder="Tell me about your project..." rows="5" required aria-required="true"></textarea>
+                <span class="error-msg">Please enter your message</span>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%; justify-content:center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Send Message
+              </button>
+              <div class="form-status" id="formStatus"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ════════════════════════════════════════════
+       11. FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#hero" class="nav-logo">K<span>.</span>Poloraj</a>
+          <p>Passionate Full Stack Developer crafting beautiful, high-performance web experiences. Let's build something amazing together.</p>
+          <div class="footer-socials">
+            <a href="https://github.com/" target="_blank" rel="noopener" class="social-link github" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg></a>
+            <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-link linkedin" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a href="https://twitter.com/" target="_blank" rel="noopener" class="social-link twitter" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="#hero">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+
+        <!-- Services -->
+        <div class="footer-col">
+          <h4>Services</h4>
+          <div class="footer-links">
+            <a href="#services">Web Development</a>
+            <a href="#services">Frontend Dev</a>
+            <a href="#services">Backend Dev</a>
+            <a href="#services">UI/UX Design</a>
+          </div>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <div class="footer-links">
+            <a href="mailto:khaidempoloraj@gmail.com">📧 khaidempoloraj@gmail.com</a>
+            <a href="#">📍 Manipur, India</a>
+            <a href="#">📞 +91 XXXXX XXXXX</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 Khaidem Poloraj. All rights reserved.</p>
+        <p>Designed & Developed with ❤️ by <a href="#hero">Khaidem Poloraj</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       SCROLL TO TOP BUTTON
+  ════════════════════════════════════════════ -->
+  <button class="scroll-top" id="scrollTop" aria-label="Scroll to top" title="Back to top">
+    ↑
+  </button>
+
+  <!-- ── JavaScript ── -->
+  <script src="script.js"></script>
+</body>
+</html>
